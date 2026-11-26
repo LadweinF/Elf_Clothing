@@ -1,5 +1,5 @@
 var PREFIX  = "elf-";
-var VERSION = "v15";
+var VERSION = "v20";
 var CACHE   = PREFIX + VERSION;
 
 var CORE = [
@@ -13,7 +13,7 @@ var CORE = [
 
 var WORDS = ["hat","earmuffs","scarf","jacket","coat","gloves",
              "mittens","trousers","snowtrousers","boots",
-             "red","orange","yellow","green","blue","purple","pink","brown","black","white"];
+             "red","yellow","green","blue","purple","pink","brown","black","white"];
 
 var OPTIONAL = ["./gallery.json"];
 WORDS.forEach(function(w){
