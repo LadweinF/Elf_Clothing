@@ -85,6 +85,8 @@
   .star-btn path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;}
   .star-btn.on{background:rgba(242,193,78,.2);border-color:var(--accent);color:var(--accent);}
   .star-btn.on path{fill:var(--accent);}
+  .star-btn.two{width:66px;gap:1px;}
+  .star-btn.two svg{width:23px;height:23px;}
 
   /* layout */
   main{
@@ -478,6 +480,7 @@
     <div class="title-row">
       <h1>Dress the elf<span class="dot">.</span></h1>
       <button class="star-btn" id="starBtn" aria-pressed="false" aria-label="Star task: up to 5 clothes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 L14.9 8.6 L21.4 9.4 L16.6 13.9 L17.9 20.4 L12 17.2 L6.1 20.4 L7.4 13.9 L2.6 9.4 L9.1 8.6 Z"/></svg></button>
+      <button class="star-btn two" id="star2Btn" aria-pressed="false" aria-label="Two-star task: up to 7 clothes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 L14.9 8.6 L21.4 9.4 L16.6 13.9 L17.9 20.4 L12 17.2 L6.1 20.4 L7.4 13.9 L2.6 9.4 L9.1 8.6 Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 L14.9 8.6 L21.4 9.4 L16.6 13.9 L17.9 20.4 L12 17.2 L6.1 20.4 L7.4 13.9 L2.6 9.4 L9.1 8.6 Z"/></svg></button>
     </div>
     <div style="display:flex;gap:8px;">
       <button class="btn ghost" id="recBtn"><span class="glyph">●</span><span class="lbl">record</span></button>
@@ -506,7 +509,7 @@
         <div class="field-label">Clothes</div>
         <div class="parts" id="parts"></div>
       </div>
-      <div class="status" id="status">v20</div>
+      <div class="status" id="status">v22</div>
     </aside>
 
     <section class="stage-wrap">
@@ -1181,7 +1184,7 @@ var QR = (function(){
 
   // elf
   var DESIGN_H = 800, DESIGN_W = 600;
-  // three elves, each cut to x 110-490 of the 600 wide picture
+  // three elves
   var ELVES = 3, PANEL_X = 110, PANEL_W = 380, STAGE_RATIO = ELVES * PANEL_W / DESIGN_H;
   var ELF_SVG = "<svg viewBox=\"0 0 600 800\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"600\" height=\"800\" fill=\"#E2EDF3\"/><circle cx=\"48.0\" cy=\"70.0\" r=\"5.0\" fill=\"#FFFFFF\"/><circle cx=\"120.0\" cy=\"180.0\" r=\"3.5\" fill=\"#FFFFFF\"/><circle cx=\"82.0\" cy=\"330.0\" r=\"4.5\" fill=\"#FFFFFF\"/><circle cx=\"40.0\" cy=\"470.0\" r=\"3.0\" fill=\"#FFFFFF\"/><circle cx=\"110.0\" cy=\"590.0\" r=\"4.0\" fill=\"#FFFFFF\"/><circle cx=\"530.0\" cy=\"60.0\" r=\"4.0\" fill=\"#FFFFFF\"/><circle cx=\"468.0\" cy=\"150.0\" r=\"3.0\" fill=\"#FFFFFF\"/><circle cx=\"556.0\" cy=\"260.0\" r=\"5.0\" fill=\"#FFFFFF\"/><circle cx=\"500.0\" cy=\"380.0\" r=\"3.5\" fill=\"#FFFFFF\"/><circle cx=\"560.0\" cy=\"520.0\" r=\"4.0\" fill=\"#FFFFFF\"/><circle cx=\"470.0\" cy=\"620.0\" r=\"3.0\" fill=\"#FFFFFF\"/><circle cx=\"200.0\" cy=\"30.0\" r=\"3.0\" fill=\"#FFFFFF\"/><circle cx=\"420.0\" cy=\"40.0\" r=\"3.5\" fill=\"#FFFFFF\"/><circle cx=\"150.0\" cy=\"420.0\" r=\"3.0\" fill=\"#FFFFFF\"/><circle cx=\"452.0\" cy=\"300.0\" r=\"3.0\" fill=\"#FFFFFF\"/><path d=\"M0 738 C160 712 440 712 600 738 L600 800 L0 800 Z\" fill=\"#FFFFFF\" stroke=\"none\" stroke-width=\"0\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M0 738 C160 712 440 712 600 738\" fill=\"none\" stroke=\"#C8DCE7\" stroke-width=\"3\"/><ellipse cx=\"300\" cy=\"736\" rx=\"112\" ry=\"10\" fill=\"#C8DCE7\"/><path d=\"M268.0 478.0 L260.0 690.0\" stroke=\"#241C3B\" stroke-width=\"52\" stroke-linecap=\"round\"/><path d=\"M268.0 478.0 L260.0 690.0\" stroke=\"#E3E0EA\" stroke-width=\"44\" stroke-linecap=\"round\"/><path d=\"M332.0 478.0 L340.0 690.0\" stroke=\"#241C3B\" stroke-width=\"52\" stroke-linecap=\"round\"/><path d=\"M332.0 478.0 L340.0 690.0\" stroke=\"#E3E0EA\" stroke-width=\"44\" stroke-linecap=\"round\"/><path d=\"M276 700 C276 690 262 689 246 691 C228 693 214 700 214 710 C214 722 230 727 250 727 C266 727 276 721 276 710 Z\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M 324 700 C 324 690 338 689 354 691 C 372 693 386 700 386 710 C 386 722 370 727 350 727 C 334 727 324 721 324 710 Z\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"286\" y=\"236\" width=\"28\" height=\"40\" fill=\"#F7D2B0\"/><path d=\"M240 290 C240 272 254 262 272 262 L284 262 C289 278 311 278 316 262 L328 262 C346 262 360 272 360 290 L366 470 C366 482 358 490 346 490 L254 490 C242 490 234 482 234 470 Z\" fill=\"#E3E0EA\" stroke=\"#241C3B\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M286 240 L286 266 M314 240 L314 266\" stroke=\"#241C3B\" stroke-width=\"4\"/><path d=\"M248.0 284.0 L190.0 452.0\" stroke=\"#241C3B\" stroke-width=\"48\" stroke-linecap=\"round\"/><path d=\"M248.0 284.0 L190.0 452.0\" stroke=\"#E3E0EA\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"198.0\" cy=\"471.7\" r=\"8.0\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\"/><circle cx=\"183.5\" cy=\"470.9\" r=\"21.0\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\"/><path d=\"M352.0 284.0 L410.0 452.0\" stroke=\"#241C3B\" stroke-width=\"48\" stroke-linecap=\"round\"/><path d=\"M352.0 284.0 L410.0 452.0\" stroke=\"#E3E0EA\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"402.0\" cy=\"471.7\" r=\"8.0\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\"/><circle cx=\"416.5\" cy=\"470.9\" r=\"21.0\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\"/><path d=\"M236 158 C214 148 186 134 162 118 C168 146 186 192 234 212 Z\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M 364 158 C 386 148 414 134 438 118 C 432 146 414 192 366 212 Z\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M226 170 C212 162 198 154 186 144\" fill=\"none\" stroke=\"#EDB38C\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M 374 170 C 388 162 402 154 414 144\" fill=\"none\" stroke=\"#EDB38C\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"300.0\" cy=\"180.0\" rx=\"78.0\" ry=\"74.0\" fill=\"#F7D2B0\" stroke=\"#241C3B\" stroke-width=\"4\"/><path d=\"M224 178 C218 120 256 100 300 100 C344 100 382 120 376 178 L362 150 L346 168 L326 144 L306 166 L286 144 L266 168 L252 148 L238 172 Z\" fill=\"#C4672E\" stroke=\"#241C3B\" stroke-width=\"4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"252.0\" cy=\"218.0\" r=\"12.0\" fill=\"#F4A3A3\"/><circle cx=\"348.0\" cy=\"218.0\" r=\"12.0\" fill=\"#F4A3A3\"/><circle cx=\"272.0\" cy=\"196.0\" r=\"9.0\" fill=\"#241C3B\"/><circle cx=\"275.0\" cy=\"192.0\" r=\"3.0\" fill=\"#FFFFFF\"/><circle cx=\"328.0\" cy=\"196.0\" r=\"9.0\" fill=\"#241C3B\"/><circle cx=\"331.0\" cy=\"192.0\" r=\"3.0\" fill=\"#FFFFFF\"/><circle cx=\"300.0\" cy=\"210.0\" r=\"7.0\" fill=\"#EDB38C\" stroke=\"#241C3B\" stroke-width=\"3\"/><path d=\"M282 228 C290 240 310 240 318 228\" fill=\"none\" stroke=\"#241C3B\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>";
 
@@ -1194,7 +1197,6 @@ var QR = (function(){
     return out;
   }
 
-  // piece of elf e (x in 0-255 of the 600 wide picture) -> x in a trio box w px wide
   function trioX(pc, w){
     return ((pc.elf || 0) * PANEL_W + pc.x / 255 * DESIGN_W - PANEL_X) / (ELVES * PANEL_W) * w;
   }
@@ -1250,14 +1252,16 @@ var QR = (function(){
   var counter  = document.getElementById("counter");
 
   // limits
-  var LIMIT_NORMAL = 3, LIMIT_STAR = 5;
+  var LIMIT_NORMAL = 3, LIMIT_STAR = 5, LIMIT_STAR2 = 7;
 
   var TWO_FINGER = false;
   var starMode  = false;
+  var starLevel = 0;
   var MAX_PARTS = LIMIT_NORMAL;
   var starBtn    = document.getElementById("starBtn");
+  var star2Btn   = document.getElementById("star2Btn");
 
-  // one counter per elf
+  // counters
   var counters = [counter];
   for (var ci = 1; ci < ELVES; ci++){
     var cc = counter.cloneNode(true);
@@ -1296,7 +1300,7 @@ var QR = (function(){
            '" xmlns="http://www.w3.org/2000/svg">' + out + '</svg>';
   }
 
-  // singular -> red "a" in front
+  // article
   var SINGULAR = { hat:1, scarf:1, jacket:1, coat:1 };
   function withA(key, text){ return SINGULAR[key] ? '<b class="art">a</b> ' + text : text; }
 
@@ -1325,7 +1329,7 @@ var QR = (function(){
     fitLabels();
   }
 
-  // labels as big as the tiles allow (one size for all)
+  // label size
   function fitLabels(){
     var spans = partsBox.querySelectorAll(".tile > span");
     if (!spans.length || !partsBox.clientWidth) return;
@@ -1462,7 +1466,6 @@ var QR = (function(){
     return "";
   }
 
-  // "" = at least one elf can take it, "full" = all elves full, else the reason
   function blockedWhy(key){
     var first = "";
     for (var e = 0; e < ELVES; e++){
@@ -1610,7 +1613,6 @@ var QR = (function(){
       catch (err){}
       resetGesture(el);
       if (s.pointers.size) return;
-      // moved onto another elf that can't take it -> back to where it came from
       var elf = elfOf(s.x), why = elf !== s.from ? refusal(el, elf) : "";
       if (why){ glide(el, s.fx, s.fy); feedback(why, elf); return; }
       snap(el);
@@ -1698,22 +1700,29 @@ var QR = (function(){
 
   // star
 
-  function setStar(on){
-    starMode  = !!on;
-    MAX_PARTS = starMode ? LIMIT_STAR : LIMIT_NORMAL;
-    starBtn.classList.toggle("on", starMode);
-    starBtn.setAttribute("aria-pressed", starMode ? "true" : "false");
-    try { localStorage.setItem("elf-star", starMode ? "1" : "0"); } catch (e){}
+  function setStar(level){
+    starLevel = clamp(parseInt(level, 10) || 0, 0, 2);
+    starMode  = starLevel > 0;
+    MAX_PARTS = [LIMIT_NORMAL, LIMIT_STAR, LIMIT_STAR2][starLevel];
+    starBtn.classList.toggle("on", starLevel === 1);
+    starBtn.setAttribute("aria-pressed", starLevel === 1 ? "true" : "false");
+    star2Btn.classList.toggle("on", starLevel === 2);
+    star2Btn.setAttribute("aria-pressed", starLevel === 2 ? "true" : "false");
+    try { localStorage.setItem("elf-star", String(starLevel)); } catch (e){}
     updateCounter(false);
   }
 
   starBtn.addEventListener("click", function(){
-    setStar(!starMode);
+    setStar(starLevel === 1 ? 0 : 1);
+    updateCounter(true);
+  });
+  star2Btn.addEventListener("click", function(){
+    setStar(starLevel === 2 ? 0 : 2);
     updateCounter(true);
   });
 
-  try { setStar(localStorage.getItem("elf-star") === "1"); }
-  catch (e){ setStar(false); }
+  try { setStar(localStorage.getItem("elf-star")); }
+  catch (e){ setStar(0); }
 
   // codes
   // append only
@@ -1800,7 +1809,7 @@ var QR = (function(){
     bytes.push(nb.length);
     for (var i = 0; i < nb.length; i++) bytes.push(nb[i]);
 
-    // per elf: count, then its pieces like a single elf (x of the 600 wide picture)
+    // per elf
     var pw = b.width / ELVES;
     for (var e = 0; e < ELVES; e++){
       var mine = els.filter(function(el){
@@ -1913,7 +1922,6 @@ var QR = (function(){
   }
 
   // batch
-  // 3 = single elves only (old), 5 = each entry 1 or 3 elves
   var FORMAT_BATCH = 5, FORMAT_BATCH_OLD = 3;
   var shareTitle   = document.getElementById("shareTitle");
 
@@ -2025,7 +2033,7 @@ var QR = (function(){
 
   // save
 
-  var SAVED = "elf-saved", MAX_SAVED = 10;   // counted in elves: 3 pictures
+  var SAVED = "elf-saved", MAX_SAVED = 10;   // in elves
   var toastEl = document.getElementById("toast"), toastTimer = null;
 
   function loadSaved(){ return loadList(SAVED); }
@@ -2033,6 +2041,10 @@ var QR = (function(){
   function elvesIn(code){
     var m = decodeMonster(code);
     return m && m.trio ? ELVES : 1;
+  }
+  function fitsQr(list){
+    try { QR.encode(shareUrl(encodeBatch("WWWWWWWWWWWWWWWWWWWW", list), "g"), "L"); return true; }
+    catch (e){ return false; }
   }
   function elvesSaved(list){
     return list.reduce(function(n, c){ return n + elvesIn(c); }, 0);
@@ -2055,7 +2067,7 @@ var QR = (function(){
       if (!quiet) toast("These elves are already saved.");
       return true;
     }
-    if (elvesSaved(list) + ELVES > MAX_SAVED){
+    if (elvesSaved(list) + ELVES > MAX_SAVED || !fitsQr(list.concat([code]))){
       if (!quiet) toast("Your gallery is full. Share it or delete a picture.");
       return false;
     }
@@ -2551,7 +2563,7 @@ var QR = (function(){
 
   // offline
 
-  var VERSION = "v20";
+  var VERSION = "v22";
   var statusEl = document.getElementById("status");
 
   function showStatus(){
